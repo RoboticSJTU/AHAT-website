@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHAT — Any House, Any Task</title>
+  <meta name="description" content="Any House, Any Task (AHAT) is a research project on robots that can complete any household task in any home." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/ahat-design-system.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-main">AHAT</span>
+        <span class="wordmark-sub">Any House, Any Task</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero ------------------------------------------------------------ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">A research project</span>
+          <h1 class="display">Any House,<br /><em>Any</em> Task.</h1>
+          <p class="lead">
+            We want a robot that can walk into any home and do whatever the people living there ask of it.
+          </p>
+        </div>
+
+        <figure class="hero-art" aria-label="Illustration: a robot planning a route through a home">
+          <svg viewBox="0 0 400 290" role="img" aria-hidden="true">
+            <g fill="none" stroke="#1b1b1a" stroke-width="1.6">
+              <rect x="10" y="10" width="380" height="270" rx="4" />
+              <path d="M180 10 V120 M180 150 V280" />
+              <path d="M10 160 H70 M100 160 H180" />
+              <path d="M180 190 H290 M320 190 H390" />
+              <path d="M290 190 V280" />
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#7a776f">
+              <text x="24" y="32">KITCHEN</text>
+              <text x="194" y="32">LIVING ROOM</text>
+              <text x="24" y="182">BEDROOM</text>
+              <text x="194" y="212">STUDY</text>
+              <text x="304" y="212">BATH</text>
+            </g>
+            <g fill="#e4e1d9" stroke="#cfcbc0">
+              <rect x="24" y="48" width="60" height="22" rx="2" />
+              <rect x="120" y="48" width="44" height="44" rx="2" />
+              <rect x="220" y="70" width="110" height="34" rx="6" />
+              <rect x="245" y="125" width="60" height="26" rx="3" />
+              <rect x="30" y="200" width="80" height="60" rx="3" />
+              <rect x="200" y="228" width="70" height="30" rx="2" />
+            </g>
+            <path class="plan-path" d="M60 236 C 130 236, 85 140, 180 135 S 250 175, 275 150 S 150 60, 54 60"
+                  fill="none" stroke="#c4532d" stroke-width="1.8" />
+            <circle cx="60" cy="236" r="7" fill="#1b1b1a" />
+            <circle cx="60" cy="236" r="12" fill="none" stroke="#1b1b1a" stroke-opacity="0.2" />
+            <circle cx="54" cy="60" r="4.5" fill="#c4532d" />
+            <circle cx="275" cy="150" r="3.5" fill="#c4532d" />
+          </svg>
+          <figcaption>“Tidy up the living room before the guests arrive.”</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About / Goal ----------------------------------------------------- -->
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <span class="eyebrow">About the project</span>
+          <h2 class="section-title">One goal,<br />many problems.</h2>
+        </div>
+        <div class="prose">
+          <p class="lead">
+            Every home is laid out differently, contains different things, and keeps changing.
+            The people living there ask for things in their own words, often vaguely and over many steps.
+            And the robot doing the work may have wheels, legs or two arms.
+          </p>
+          <p>
+            <strong>Any House, Any Task (AHAT)</strong> takes all of this as the target. No single model
+            gets there. We split the goal into concrete sub-problems, study each one in a focused paper,
+            and design every piece so it plugs into the same planning stack. Here are some of the problems:
+          </p>
+
+          <ol class="challenge-list">
+            <li>
+              <span class="num">01</span>
+              <span><strong>Any task</strong>: instructions that are long-horizon, abstract and underspecified.</span>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <span><strong>Any house</strong>: large, unseen homes that change while the robot is working.</span>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <span><strong>Any robot</strong>: plans that carry over between different robot embodiments.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline --------------------------------------------------------- -->
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <span class="eyebrow">Timeline</span>
+        <h2 class="section-title">Milestones</h2>
+        <p class="muted" style="max-width: 56ch;">
+          Each paper or blog post below tackles one sub-problem of AHAT and has its own page.
+        </p>
+
+        <ol class="timeline">
+          <!-- Milestone 01 -->
+          <li class="tl-item">
+            <div class="tl-when">
+              <div class="tl-date">2026</div>
+              <div class="tl-venue">NeurIPS 2026</div>
+            </div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="tl-card">
+              <div class="tl-tags">
+                <span class="tag tag-accent">Paper</span>
+                <span class="tag">Task planning</span>
+              </div>
+              <h3>
+                <span class="short">TGPO</span>
+                Trace-Guided Policy Optimization for Robot Task Planning via Verifiable Subgoal Generation
+              </h3>
+              <p class="tl-problem">
+                <b>Problem solved</b>
+                Household instructions are long-horizon and abstract, e.g. “get the house ready for guests”.
+                TGPO trains a language model with reinforcement learning to turn them into
+                <em>verifiable subgoals</em> that a symbolic planner can carry out reliably.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="works/tgpo.html">Read more <span class="arrow">→</span></a>
+                <a class="btn" href="https://arxiv.org/pdf/2602.12244" target="_blank" rel="noopener">Paper ↗</a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Milestone 02 -->
+          <li class="tl-item is-upcoming">
+            <div class="tl-when">
+              <div class="tl-date">Next</div>
+              <div class="tl-venue">In progress</div>
+            </div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="tl-card">
+              <div class="tl-tags">
+                <span class="tag">In progress</span>
+                <span class="tag">Dynamic scenes</span>
+                <span class="tag">Cross-robot</span>
+              </div>
+              <h3>
+                <span class="short">Dynamic, Cross-Robot Planning</span>
+                Task planning in dynamic scenes across robot domains
+              </h3>
+              <p class="tl-problem">
+                <b>Problem solved</b>
+                Homes change while the robot works, and different homes have different robots.
+                Building on TGPO's subgoals, this work keeps plans valid as the scene changes
+                and carries them over to robots with different action domains.
+              </p>
+              <div class="btn-row">
+                <a class="btn" href="works/dynamic-cross-domain.html">Read more <span class="arrow">→</span></a>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 AHAT · Any House, Any Task</span>
+      <nav aria-label="Footer">
+        <a href="works/tgpo.html">TGPO</a>
+        <a href="works/dynamic-cross-domain.html">Dynamic &amp; Cross-Robot</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/ahat-main.js"></script>
+</body>
+</html>

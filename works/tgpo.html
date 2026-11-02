@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGPO · AHAT — Any House, Any Task</title>
+  <meta name="description" content="TGPO: Trace-Guided Policy Optimization for Robot Task Planning via Verifiable Subgoal Generation (NeurIPS 2026). Part of the Any House, Any Task project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/ahat-design-system.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">
+        <span class="wordmark-main">AHAT</span>
+        <span class="wordmark-sub">Any House, Any Task</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#timeline" aria-current="page">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Paper header ---------------------------------------------------- -->
+    <section class="paper-head">
+      <div class="wrap">
+        <div class="crumbs">
+          <a href="../index.html">AHAT</a><span class="sep">/</span><a href="../index.html#timeline">Timeline</a><span class="sep">/</span>TGPO
+        </div>
+
+        <div class="tl-tags">
+          <span class="tag tag-accent">NeurIPS 2026</span>
+          <span class="tag">Milestone 01</span>
+        </div>
+
+        <h1 class="display">TGPO</h1>
+        <p class="subtitle">
+          Trace-Guided Policy Optimization for Robot Task Planning via Verifiable Subgoal Generation
+        </p>
+
+        <div class="authors">
+          <span>Zhihong Liu<sup>1,3</sup></span>
+          <span>Yang Li<sup>1,4</sup></span>
+          <span>Renming Huang<sup>1,2</sup></span>
+          <span>Chendong Zeng<sup>1,2</sup></span>
+          <span>Cewu Lu<sup>1,2</sup></span>
+          <span>Panpan Cai<sup>1,2</sup></span>
+        </div>
+        <div class="affils">
+          <span><sup>1</sup> Shanghai Innovation Institute</span>
+          <span><sup>2</sup> Shanghai Jiao Tong University</span>
+          <span><sup>3</sup> Xi'an Jiaotong University</span>
+          <span><sup>4</sup> Nankai University</span>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://arxiv.org/pdf/2602.12244" target="_blank" rel="noopener">Paper (PDF) ↗</a>
+          <a class="btn" href="https://arxiv.org/abs/2602.12244" target="_blank" rel="noopener">arXiv ↗</a>
+          <a class="btn" href="https://tgpo2026.github.io/TGPO/" target="_blank" rel="noopener">Original project page ↗</a>
+          <a class="btn" href="#citation">BibTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Context in AHAT --------------------------------------------------- -->
+    <div class="wrap-read">
+      <aside class="context-box" aria-label="Where this work fits in AHAT">
+        <span class="badge">01</span>
+        <div>
+          <strong>Where this fits in AHAT.</strong>
+          TGPO handles the <em>Any Task</em> part of the project: it turns open-ended human instructions
+          into subgoals that can be checked and executed. Later milestones take these subgoals as their input.
+          <div class="pipeline" aria-hidden="true">
+            <span>Instruction + scene</span><i>→</i>
+            <span class="here">Verifiable subgoals · TGPO</span><i>→</i>
+            <span>Dynamic, cross-robot planning</span><i>→</i>
+            <span>Execution</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- TL;DR + Problem ----------------------------------------------------- -->
+    <section class="section">
+      <div class="wrap-read">
+        <span class="eyebrow">The problem</span>
+        <h2 class="section-title">Long, abstract instructions break today's planners.</h2>
+        <div class="prose">
+          <p>
+            In a real home, a robot gets requests like <em>“prepare the house for tonight's guests”</em>.
+            Carrying one out means mapping an abstract goal onto dozens of concrete steps across a large
+            scene, while respecting physical constraints throughout.
+          </p>
+          <p>
+            <strong>LLM planners</strong> bring commonsense but often produce plans that can't be executed,
+            and this gets worse as homes get bigger, plans get longer and instructions get vaguer.
+            <strong>Symbolic planners</strong> guarantee feasibility but need precisely specified goals.
+            They can't interpret human intent.
+          </p>
+        </div>
+
+        <p class="tldr" style="margin-top: 40px;">
+          TGPO lets an LLM do what it is good at, interpreting intent, by generating
+          <em>verifiable subgoals</em>. A symbolic planner then solves each one exactly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Method ---------------------------------------------------------------- -->
+    <section class="section">
+      <div class="wrap-read">
+        <span class="eyebrow">Method</span>
+        <h2 class="section-title">Trace-Guided Policy Optimization</h2>
+        <div class="prose">
+          <p>
+            Training a subgoal generator with reinforcement learning is hard because the feedback is
+            <strong>sparse, noisy and delayed</strong>: one scalar for success or failure at the end of a long
+            reasoning chain says little about which step went wrong. TGPO turns this into denser,
+            more informative supervision with three components.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <h3>Verifier-grounded rewards</h3>
+              <p>Outcome feedback comes from formal checks: whether generated subgoals are feasible and whether the task is completed.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <h3>Trace-guided refinement</h3>
+              <p>A two-pass rollout finds and corrects errors in the intermediate reasoning trace, which gives finer guidance than a single scalar reward.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <h3>Constrained policy optimization</h3>
+              <p>The policy is updated on both free and trace-corrected rollouts under token-level constraints. This improves exploration and credit assignment.</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="figure">
+          <svg viewBox="0 0 680 200" role="img" aria-label="Schematic of the TGPO training loop">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 1 L9 5 L0 9 z" fill="#1b1b1a" />
+              </marker>
+              <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 1 L9 5 L0 9 z" fill="#c4532d" />
+              </marker>
+            </defs>
+            <g font-family="Inter, sans-serif" font-size="13" fill="#1b1b1a">
+              <!-- input -->
+              <rect x="4" y="70" width="120" height="60" rx="8" fill="#f3f1ec" stroke="#cfcbc0" />
+              <text x="64" y="96" text-anchor="middle" font-weight="600">Instruction</text>
+              <text x="64" y="114" text-anchor="middle" fill="#7a776f" font-size="12">+ scene graph</text>
+
+              <!-- policy -->
+              <rect x="164" y="70" width="120" height="60" rx="8" fill="#1b1b1a" />
+              <text x="224" y="96" text-anchor="middle" fill="#faf9f6" font-weight="600">LLM policy</text>
+              <text x="224" y="114" text-anchor="middle" fill="#b9b5ab" font-size="12">trace → subgoals</text>
+
+              <!-- verifier -->
+              <rect x="324" y="70" width="140" height="60" rx="8" fill="#ffffff" stroke="#1b1b1a" />
+              <text x="394" y="96" text-anchor="middle" font-weight="600">Verifier / planner</text>
+              <text x="394" y="114" text-anchor="middle" fill="#7a776f" font-size="12">feasible? solved?</text>
+
+              <!-- refine -->
+              <rect x="324" y="150" width="140" height="44" rx="8" fill="#f6e7e0" stroke="#c4532d" />
+              <text x="394" y="177" text-anchor="middle" fill="#9c3e1f" font-weight="600">Trace refinement</text>
+
+              <!-- update -->
+              <rect x="504" y="70" width="170" height="60" rx="8" fill="#ffffff" stroke="#cfcbc0" />
+              <text x="589" y="96" text-anchor="middle" font-weight="600">Constrained update</text>
+              <text x="589" y="114" text-anchor="middle" fill="#7a776f" font-size="12">free + corrected rollouts</text>
+            </g>
+            <g stroke="#1b1b1a" stroke-width="1.4" fill="none">
+              <path d="M124 100 H160" marker-end="url(#arr)" />
+              <path d="M284 100 H320" marker-end="url(#arr)" />
+              <path d="M464 100 H500" marker-end="url(#arr)" />
+              <path d="M589 70 V30 H224 V66" marker-end="url(#arr)" stroke-dasharray="4 4" />
+            </g>
+            <g stroke="#c4532d" stroke-width="1.4" fill="none">
+              <path d="M394 130 V146" marker-end="url(#arrA)" />
+              <path d="M464 172 H589 V134" marker-end="url(#arrA)" />
+            </g>
+            <text x="406" y="24" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#7a776f" text-anchor="middle">POLICY UPDATE</text>
+          </svg>
+          <figcaption><b>Schematic.</b> Free rollouts are scored by a formal verifier, and failed reasoning traces are corrected. Both kinds of rollout then drive a constrained policy update. See the paper for the exact formulation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results --------------------------------------------------------------- -->
+    <section class="section">
+      <div class="wrap-read">
+        <span class="eyebrow">Results</span>
+        <h2 class="section-title">Largest gains where tasks are hardest.</h2>
+        <div class="prose">
+          <p>
+            TGPO consistently beats prompting-based LLM planners and RL baselines. The margin grows on
+            long-horizon tasks with abstract instructions, large scenes and complex constraints. It also
+            generalizes to unseen tasks and environments, holds up under stochastic dynamics, and works
+            with low-level language-conditioned executors.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-val">70.3%</div>
+            <div class="stat-label">Success rate on BEHAVIOR-1K</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">82.6%</div>
+            <div class="stat-label">Success rate on PARTNR</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">82.2%</div>
+            <div class="stat-label">Success rate on human-authored tasks</div>
+          </div>
+        </div>
+
+        <table class="results">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Compared with</th>
+              <th>Gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Easy tasks</td><td>Strongest baseline</td><td class="num">+49.0</td></tr>
+            <tr><td>Complex tasks</td><td>Strongest baseline</td><td class="num">+68.1</td></tr>
+            <tr><td>Abstract tasks</td><td>Strongest baseline</td><td class="num">+68.9</td></tr>
+            <tr><td>Human-authored tasks</td><td>Strongest baseline</td><td class="num">+56.2</td></tr>
+            <tr><td>Abstract tasks</td><td>GRPO</td><td class="num">+22.7</td></tr>
+            <tr><td>Abstract tasks</td><td>Reinforce++</td><td class="num">+17.0</td></tr>
+          </tbody>
+          <caption>Success-rate improvements in percentage points. Baselines include SayPlan, DELTA, LLM+P, NL2Plan, SFT, GRPO and Reinforce++.</caption>
+        </table>
+      </div>
+    </section>
+
+    <!-- Citation ---------------------------------------------------------- -->
+    <section class="section" id="citation">
+      <div class="wrap-read">
+        <span class="eyebrow">Citation</span>
+        <h2 class="section-title">BibTeX</h2>
+        <div class="bibtex">
+          <button type="button" class="copy-btn" data-copy="bib-tgpo">Copy</button>
+          <pre id="bib-tgpo">@inproceedings{liu2026tgpo,
+  title     = {TGPO: Trace-Guided Policy Optimization for Robot Task
+               Planning via Verifiable Subgoal Generation},
+  author    = {Liu, Zhihong and Li, Yang and Huang, Renming and
+               Zeng, Chendong and Lu, Cewu and Cai, Panpan},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pager -------------------------------------------------------------- -->
+    <section class="section">
+      <div class="wrap-read">
+        <nav class="pager" aria-label="Milestones">
+          <a href="../index.html#timeline">
+            <div class="dir">← Back</div>
+            <div class="ttl">AHAT timeline</div>
+          </a>
+          <a class="next" href="dynamic-cross-domain.html">
+            <div class="dir">Next milestone →</div>
+            <div class="ttl">Dynamic, cross-robot planning</div>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 AHAT · Any House, Any Task</span>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="https://tgpo2026.github.io/TGPO/" target="_blank" rel="noopener">Original TGPO page ↗</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/ahat-main.js"></script>
+</body>
+</html>
