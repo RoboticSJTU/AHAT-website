@@ -733,6 +733,39 @@ hr.rule {
   font-weight: 600;
 }
 
+/* Media inside figures */
+.figure img,
+.figure video {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
+.figure figcaption em {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* Author notes: equal contribution, corresponding author */
+.author-notes {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.authors a:hover {
+  color: var(--accent-ink);
+}
+
 /* Results */
 .stats {
   display: grid;
@@ -804,6 +837,92 @@ table.results td.num {
 table.results th:last-child {
   text-align: right;
 }
+
+/* Text-heavy tables: keep the last column left-aligned like the rest */
+table.results.results-text th:last-child {
+  text-align: left;
+}
+
+/* TGPO page: wider content column for figures, videos and demos */
+.tgpo-page .section .wrap-read { max-width: var(--wide); }
+.tgpo-page .section .prose,
+.tgpo-page .section .tldr,
+.tgpo-page .news-list { max-width: none; }
+
+/* TGPO news + scalability tabs */
+.news-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.news-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+.news-list .lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); padding-top: 3px; }
+.news-list strong { color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
+.tab-btn { padding: 7px 14px; font: 500 13px var(--font-body); color: var(--ink-2); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer; }
+.tab-btn:hover { border-color: var(--accent); }
+.tab-btn[aria-selected="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+
+/* TGPO interactive demos */
+.demo-controls { display: grid; gap: 16px; margin: 28px 0 20px; }
+.demo-controls label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.demo-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: 400 14px/1.4 var(--font-body);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+.demo-controls select:disabled { opacity: 0.5; }
+.demo-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.demo-panel {
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.demo-panel h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.demo-scrollbox { max-height: 340px; overflow: auto; }
+.demo-scrollbox.demo-tree { max-height: 620px; }
+.demo-empty { margin: 0; font-size: 14px; color: var(--muted); }
+.demo-output-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font: 400 12.5px/1.6 var(--font-mono);
+  color: var(--ink-2);
+}
+.demo-plan-list { margin: 0; padding-left: 1.5em; }
+.demo-plan-list li { margin: 4px 0; font: 400 12.5px/1.5 var(--font-mono); color: var(--ink-2); }
+.demo-video video { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); }
+.demo-btn {
+  margin-left: 8px;
+  padding: 4px 10px;
+  font: 500 12px var(--font-body);
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.demo-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
 
 /* BibTeX */
 .bibtex {

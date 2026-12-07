@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/ahat-design-system.css" />
 </head>
-<body>
+<body class="tgpo-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -44,24 +44,31 @@
         </p>
 
         <div class="authors">
-          <span>Zhihong Liu<sup>1,3</sup></span>
-          <span>Yang Li<sup>1,4</sup></span>
-          <span>Renming Huang<sup>1,2</sup></span>
-          <span>Chendong Zeng<sup>1,2</sup></span>
-          <span>Cewu Lu<sup>1,2</sup></span>
-          <span>Panpan Cai<sup>1,2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=lZGDweMAAAAJ" target="_blank" rel="noopener noreferrer">Zhihong Liu</a><sup>1,3,*</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=c34vS4oAAAAJ" target="_blank" rel="noopener noreferrer">Yang Li</a><sup>1,4,*</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=Bmm2-UgAAAAJ" target="_blank" rel="noopener noreferrer">Renming Huang</a><sup>1,2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=CTHMM6sAAAAJ" target="_blank" rel="noopener noreferrer">Chendong Zeng</a><sup>1,2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=QZVQEWAAAAAJ" target="_blank" rel="noopener noreferrer">Cewu Lu</a><sup>1,2</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=MZfL0qUAAAAJ" target="_blank" rel="noopener noreferrer">Panpan Cai</a><sup>1,2,†</sup></span>
         </div>
         <div class="affils">
           <span><sup>1</sup> Shanghai Innovation Institute</span>
           <span><sup>2</sup> Shanghai Jiao Tong University</span>
-          <span><sup>3</sup> Xi'an Jiaotong University</span>
+          <span><sup>3</sup> Xi'an Jiao Tong University</span>
           <span><sup>4</sup> Nankai University</span>
+        </div>
+        <div class="author-notes">
+          <span>* Equal contribution</span>
+          <span>† Corresponding author</span>
         </div>
 
         <div class="btn-row">
           <a class="btn btn-primary" href="https://arxiv.org/pdf/2602.12244" target="_blank" rel="noopener">Paper (PDF) ↗</a>
-          <a class="btn" href="https://arxiv.org/abs/2602.12244" target="_blank" rel="noopener">arXiv ↗</a>
-          <a class="btn" href="https://tgpo2026.github.io/TGPO/" target="_blank" rel="noopener">Original project page ↗</a>
+          <a class="btn" href="https://github.com/Sii-liuzhihong/AHAT" target="_blank" rel="noopener">Code ↗</a>
+          <a class="btn" href="https://github.com/liyangg1010/ahat-benchmark" target="_blank" rel="noopener">Benchmark ↗</a>
+          <a class="btn" href="https://huggingface.co/Sii-liuzhihong/AHAT-TGPO" target="_blank" rel="noopener">Model ↗</a>
+          <a class="btn" href="https://huggingface.co/datasets/SII-liyang2024/AHAT-dataset" target="_blank" rel="noopener">Dataset ↗</a>
+          <a class="btn" href="https://tgpo2026.github.io/TGPO/appendix_materials/" target="_blank" rel="noopener">Appendix ↗</a>
           <a class="btn" href="#citation">BibTeX</a>
         </div>
       </div>
@@ -84,170 +91,173 @@
         </div>
       </aside>
     </div>
-
-    <!-- TL;DR + Problem ----------------------------------------------------- -->
-    <section class="section">
+    <!-- News -->
+    <section class="section" id="news">
       <div class="wrap-read">
-        <span class="eyebrow">The problem</span>
-        <h2 class="section-title">Long, abstract instructions break today's planners.</h2>
-        <div class="prose">
-          <p>
-            In a real home, a robot gets requests like <em>“prepare the house for tonight's guests”</em>.
-            Carrying one out means mapping an abstract goal onto dozens of concrete steps across a large
-            scene, while respecting physical constraints throughout.
-          </p>
-          <p>
-            <strong>LLM planners</strong> bring commonsense but often produce plans that can't be executed,
-            and this gets worse as homes get bigger, plans get longer and instructions get vaguer.
-            <strong>Symbolic planners</strong> guarantee feasibility but need precisely specified goals.
-            They can't interpret human intent.
-          </p>
-        </div>
-
-        <p class="tldr" style="margin-top: 40px;">
-          TGPO lets an LLM do what it is good at, interpreting intent, by generating
-          <em>verifiable subgoals</em>. A symbolic planner then solves each one exactly.
-        </p>
+        <span class="eyebrow">News</span>
+        <h2 class="section-title">Project updates.</h2>
+        <ul class="news-list">
+          <li><span class="lbl">Latest release</span><span><strong>AHAT dataset and benchmark are now public.</strong> The <a href="https://huggingface.co/datasets/SII-liyang2024/AHAT-dataset" target="_blank" rel="noopener">dataset</a> and <a href="https://github.com/liyangg1010/ahat-benchmark" target="_blank" rel="noopener">benchmark</a> are available now.</span></li>
+          <li><span class="lbl">Research</span><span>TGPO has been accepted at <strong>NeurIPS 2026</strong>.</span></li>
+          <li><span class="lbl">Code</span><span>TGPO implementation will be open-sourced soon.</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Method ---------------------------------------------------------------- -->
+    <!-- Overview -->
     <section class="section">
       <div class="wrap-read">
-        <span class="eyebrow">Method</span>
-        <h2 class="section-title">Trace-Guided Policy Optimization</h2>
-        <div class="prose">
-          <p>
-            Training a subgoal generator with reinforcement learning is hard because the feedback is
-            <strong>sparse, noisy and delayed</strong>: one scalar for success or failure at the end of a long
-            reasoning chain says little about which step went wrong. TGPO turns this into denser,
-            more informative supervision with three components.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <span class="num">1</span>
-            <div>
-              <h3>Verifier-grounded rewards</h3>
-              <p>Outcome feedback comes from formal checks: whether generated subgoals are feasible and whether the task is completed.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num">2</span>
-            <div>
-              <h3>Trace-guided refinement</h3>
-              <p>A two-pass rollout finds and corrects errors in the intermediate reasoning trace, which gives finer guidance than a single scalar reward.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num">3</span>
-            <div>
-              <h3>Constrained policy optimization</h3>
-              <p>The policy is updated on both free and trace-corrected rollouts under token-level constraints. This improves exploration and credit assignment.</p>
-            </div>
-          </li>
-        </ol>
-
         <figure class="figure">
-          <svg viewBox="0 0 680 200" role="img" aria-label="Schematic of the TGPO training loop">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 1 L9 5 L0 9 z" fill="#1b1b1a" />
-              </marker>
-              <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 1 L9 5 L0 9 z" fill="#c4532d" />
-              </marker>
-            </defs>
-            <g font-family="Inter, sans-serif" font-size="13" fill="#1b1b1a">
-              <!-- input -->
-              <rect x="4" y="70" width="120" height="60" rx="8" fill="#f3f1ec" stroke="#cfcbc0" />
-              <text x="64" y="96" text-anchor="middle" font-weight="600">Instruction</text>
-              <text x="64" y="114" text-anchor="middle" fill="#7a776f" font-size="12">+ scene graph</text>
-
-              <!-- policy -->
-              <rect x="164" y="70" width="120" height="60" rx="8" fill="#1b1b1a" />
-              <text x="224" y="96" text-anchor="middle" fill="#faf9f6" font-weight="600">LLM policy</text>
-              <text x="224" y="114" text-anchor="middle" fill="#b9b5ab" font-size="12">trace → subgoals</text>
-
-              <!-- verifier -->
-              <rect x="324" y="70" width="140" height="60" rx="8" fill="#ffffff" stroke="#1b1b1a" />
-              <text x="394" y="96" text-anchor="middle" font-weight="600">Verifier / planner</text>
-              <text x="394" y="114" text-anchor="middle" fill="#7a776f" font-size="12">feasible? solved?</text>
-
-              <!-- refine -->
-              <rect x="324" y="150" width="140" height="44" rx="8" fill="#f6e7e0" stroke="#c4532d" />
-              <text x="394" y="177" text-anchor="middle" fill="#9c3e1f" font-weight="600">Trace refinement</text>
-
-              <!-- update -->
-              <rect x="504" y="70" width="170" height="60" rx="8" fill="#ffffff" stroke="#cfcbc0" />
-              <text x="589" y="96" text-anchor="middle" font-weight="600">Constrained update</text>
-              <text x="589" y="114" text-anchor="middle" fill="#7a776f" font-size="12">free + corrected rollouts</text>
-            </g>
-            <g stroke="#1b1b1a" stroke-width="1.4" fill="none">
-              <path d="M124 100 H160" marker-end="url(#arr)" />
-              <path d="M284 100 H320" marker-end="url(#arr)" />
-              <path d="M464 100 H500" marker-end="url(#arr)" />
-              <path d="M589 70 V30 H224 V66" marker-end="url(#arr)" stroke-dasharray="4 4" />
-            </g>
-            <g stroke="#c4532d" stroke-width="1.4" fill="none">
-              <path d="M394 130 V146" marker-end="url(#arrA)" />
-              <path d="M464 172 H589 V134" marker-end="url(#arrA)" />
-            </g>
-            <text x="406" y="24" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#7a776f" text-anchor="middle">POLICY UPDATE</text>
-          </svg>
-          <figcaption><b>Schematic.</b> Free rollouts are scored by a formal verifier, and failed reasoning traces are corrected. Both kinds of rollout then drive a constrained policy update. See the paper for the exact formulation.</figcaption>
+          <img src="../assets/tgpo/images/TGPO_overview.png" alt="Overview of TGPO" loading="lazy" />
+          <figcaption><b>Overview of TGPO.</b>
+            <em>(a) Data generation:</em> construction of a long-horizon planning dataset with task decomposition traces and grounded subgoals.
+            <em>(b) Policy initialization:</em> supervised fine-tuning (SFT) to initialize a structured generation policy.
+            <em>(c) Trace-guided policy optimization:</em> a reinforcement learning framework that improves structured generation by incorporating external trace correction and constrained sampling, enabling effective learning under sparse and noisy rewards.
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Results --------------------------------------------------------------- -->
+    <!-- Accompany video -->
+    <section class="section" id="accompany-video">
+      <div class="wrap-read">
+        <span class="eyebrow">Video</span>
+        <h2 class="section-title">Accompany video.</h2>
+        <figure class="figure">
+          <video controls playsinline preload="metadata"><source src="../assets/tgpo/videos/tgpo-nips-video.mp4" type="video/mp4" /></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BEHAVIOR-1K -->
+    <section class="section" id="performance-demo">
+      <div class="wrap-read">
+        <span class="eyebrow">Demo</span>
+        <h2 class="section-title">System demonstration in BEHAVIOR-1K.</h2>
+        <div class="prose"><p>We demonstrate the robust performance of TGPO in seamlessly integrating task planning with execution. The video showcases the task “Preparing popcorn for a radio evening” within the BEHAVIOR-1K simulator.</p></div>
+        <figure class="figure">
+          <video autoplay controls muted loop playsinline preload="metadata"><source src="../assets/tgpo/videos/recombine_task_demo.mp4" type="video/mp4" /></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive demo: model output ------------------------------------------ -->
+    <section class="section" id="interactive-demo">
+      <div class="wrap-read">
+        <span class="eyebrow">Interactive demo</span>
+        <h2 class="section-title">Model output on a scene graph.</h2>
+        <div class="prose">
+          <p>Pick a scene graph and an instruction to see TGPO's task decomposition, subgoals and the resulting execution plan.</p>
+        </div>
+
+        <div class="demo-controls">
+          <label>Scene graph
+            <select id="scene-graph-select-1"><option value="">-- Select scene graph --</option></select>
+          </label>
+          <label>Instruction
+            <select id="instruction-select-1" disabled><option value="">-- Select instruction --</option></select>
+          </label>
+        </div>
+
+        <div class="demo-panel">
+          <h3>Scene graph</h3>
+          <div id="demo-scenegraph-container-1" class="demo-scrollbox demo-tree"><p class="demo-empty">Select a scene graph to view the building hierarchy.</p></div>
+        </div>
+        <div class="demo-panel">
+          <h3>Model output</h3>
+          <div id="demo-output-container-1" class="demo-scrollbox"><p class="demo-empty">Select a scene graph and instruction to see the output.</p></div>
+        </div>
+        <div class="demo-panel">
+          <h3>Execution plan</h3>
+          <div id="demo-plan-container-1" class="demo-scrollbox"><p class="demo-empty">Plan steps will appear here.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive demo: Habitat ---------------------------------------------- -->
+    <section class="section" id="habitat-demo">
+      <div class="wrap-read">
+        <span class="eyebrow">Interactive demo</span>
+        <h2 class="section-title">Execution in Habitat.</h2>
+        <div class="prose">
+          <p>Select an instruction to see the full planning output together with the executed video.</p>
+        </div>
+
+        <div class="demo-controls">
+          <label>Instruction
+            <select id="instruction-select-2" disabled><option value="">-- Select instruction --</option></select>
+          </label>
+        </div>
+
+        <div class="demo-panel">
+          <h3>Model output</h3>
+          <div id="demo-output-container-2" class="demo-scrollbox"><p class="demo-empty">Select an instruction to see the output.</p></div>
+        </div>
+        <div class="demo-panel">
+          <h3>Execution plan</h3>
+          <div id="demo-plan-container-2" class="demo-scrollbox"><p class="demo-empty">Plan steps will appear here.</p></div>
+        </div>
+        <div class="demo-panel">
+          <h3>Video</h3>
+          <div id="demo-video-container-2" class="demo-video"><p class="demo-empty">Video will appear here.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Abstract -->
     <section class="section">
       <div class="wrap-read">
-        <span class="eyebrow">Results</span>
-        <h2 class="section-title">Largest gains where tasks are hardest.</h2>
-        <div class="prose">
-          <p>
-            TGPO consistently beats prompting-based LLM planners and RL baselines. The margin grows on
-            long-horizon tasks with abstract instructions, large scenes and complex constraints. It also
-            generalizes to unseen tasks and environments, holds up under stochastic dynamics, and works
-            with low-level language-conditioned executors.
-          </p>
-        </div>
+        <span class="eyebrow">Abstract</span>
+        <h2 class="section-title">From the paper.</h2>
+        <div class="prose"><p>Robot task planning in real-world environments requires mapping abstract natural language instructions to executable action sequences under long horizons and complex constraints. While large language models (LLMs) provide strong commonsense reasoning, they often fail to generate reliable and feasible plans. In contrast, symbolic planners ensure feasibility and optimality but require well-specified goals and cannot directly interpret high-level human intent. We formulate robot task planning as learning to generate <em>verifiable subgoals</em> in the Planning Domain Definition Language (PDDL), bridging language understanding and symbolic planning. To address the challenges of sparse and noisy supervision, we propose Trace-Guided Policy Optimization (TGPO), a reinforcement learning framework that improves structured subgoal generation through (i) verifier-grounded rewards, (ii) external correction of intermediate reasoning traces, and (iii) constrained policy updates that incorporate corrected traces into training. We evaluate TGPO on large-scale household planning tasks with long horizons, abstract instructions, and complex constraints. TGPO significantly outperforms prompting-based and reinforcement learning baselines, with the largest gains on abstract tasks. Furthermore, TGPO integrates naturally with symbolic planners and language-conditioned executors, enabling robust long-horizon planning and combinatorial generalization in realistic environments.</p></div>
+      </div>
+    </section>
 
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-val">70.3%</div>
-            <div class="stat-label">Success rate on BEHAVIOR-1K</div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">82.6%</div>
-            <div class="stat-label">Success rate on PARTNR</div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">82.2%</div>
-            <div class="stat-label">Success rate on human-authored tasks</div>
-          </div>
-        </div>
+    <!-- Highlights -->
+    <section class="section">
+      <div class="wrap-read">
+        <span class="eyebrow">Highlights</span>
+        <h2 class="section-title">Four contributions.</h2>
+        <ol class="challenge-list">
+          <li><span class="num">01</span><span><strong>Verifiable subgoal generation.</strong> We cast long-horizon planning as learning a policy that generates verifiable subgoals, moving beyond prompting-based decomposition to enable structured reasoning with symbolic planners.</span></li>
+          <li><span class="num">02</span><span><strong>Trace-guided policy optimization.</strong> We propose TGPO, a reinforcement learning algorithm that leverages external trace correction to improve structured generation under sparse and noisy rewards.</span></li>
+          <li><span class="num">03</span><span><strong>Scalable long-horizon planning.</strong> TGPO enables robust planning in large-scale environments with long horizons and abstract instructions, significantly outperforming existing methods across multiple benchmarks.</span></li>
+          <li><span class="num">04</span><span><strong>67.1K abstract instructions.</strong> We construct a 67.1K-sample dataset of ambiguous human instructions in large scenes to support robust long-horizon training.</span></li>
+        </ol>
+      </div>
+    </section>
 
-        <table class="results">
-          <thead>
-            <tr>
-              <th>Setting</th>
-              <th>Compared with</th>
-              <th>Gain</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Easy tasks</td><td>Strongest baseline</td><td class="num">+49.0</td></tr>
-            <tr><td>Complex tasks</td><td>Strongest baseline</td><td class="num">+68.1</td></tr>
-            <tr><td>Abstract tasks</td><td>Strongest baseline</td><td class="num">+68.9</td></tr>
-            <tr><td>Human-authored tasks</td><td>Strongest baseline</td><td class="num">+56.2</td></tr>
-            <tr><td>Abstract tasks</td><td>GRPO</td><td class="num">+22.7</td></tr>
-            <tr><td>Abstract tasks</td><td>Reinforce++</td><td class="num">+17.0</td></tr>
-          </tbody>
-          <caption>Success-rate improvements in percentage points. Baselines include SayPlan, DELTA, LLM+P, NL2Plan, SFT, GRPO and Reinforce++.</caption>
-        </table>
+    <!-- Method -->
+    <section class="section">
+      <div class="wrap-read">
+        <span class="eyebrow">Method</span>
+        <h2 class="section-title">Trace-Guided Policy Optimization.</h2>
+        <figure class="figure">
+          <video autoplay controls muted loop playsinline preload="metadata"><source src="../assets/tgpo/videos/tgpo_method.mp4" type="video/mp4" /></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" id="experimental-results">
+      <div class="wrap-read">
+        <span class="eyebrow">Experimental results</span>
+        <h2 class="section-title">Largest gains where instructions are abstract.</h2>
+        <h3>Performance comparison with prompting-based planners</h3>
+        <figure class="figure"><img src="../assets/tgpo/images/comparison_prompting_based_beslines.png" alt="Comparison with prompting-based baselines" loading="lazy" /><figcaption><b>Figure 1.</b> Performance comparison with prompting-based baselines.</figcaption></figure>
+        <h3 style="margin-top:48px;">Performance comparison with learning-based planners</h3>
+        <figure class="figure"><img src="../assets/tgpo/images/comparison_learning_baselines.png" alt="Comparison with learning-based baselines" loading="lazy" /><figcaption><b>Figure 2.</b> Performance comparison with learning-based baselines as an ablation study.</figcaption></figure>
+        <h3 style="margin-top:48px;">Scalability analysis</h3>
+        <div class="prose" style="margin-top:14px;"><p>We systematically evaluate scalability across four dimensions: environment size, plan length, instruction abstraction, and task constraint complexity. As each dimension increases, TGPO maintains relatively stable performance, with only marginal degradation. In contrast, baseline methods exhibit significant performance drops. These results demonstrate TGPO’s robustness in large-scale environments, long-horizon planning, highly abstract instructions, and complex constraints.</p></div>
+        <div class="tabs" role="tablist" aria-label="Scalability dimensions">
+          <button class="tab-btn" role="tab" aria-selected="true" data-img="ablation_scene_graph_size.png" data-cap="Scalability analysis under increasing scene graph size.">Scene graph size</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="ablation_plan_length.png" data-cap="Scalability analysis under increasing plan length.">Plan length</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="ablation_abstraction.png" data-cap="Scalability analysis under increasing task abstraction.">Task abstraction</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-img="ablation_complexity.png" data-cap="Scalability analysis under increasing constraint complexity.">Constraint complexity</button>
+        </div>
+        <div class="legend"><span><i style="background:#E15759"></i>TGPO</span><span><i style="background:#4E79A7"></i>E2E-TGPO</span><span><i style="background:#F28E2B"></i>SayPlan</span><span><i style="background:#76B7B2"></i>GPT-5</span></div>
+        <figure class="figure"><img id="scal-img" src="../assets/tgpo/images/ablation_scene_graph_size.png" alt="Scalability analysis" /><figcaption id="scal-cap">Scalability analysis under increasing scene graph size.</figcaption></figure>
       </div>
     </section>
 
@@ -278,6 +288,10 @@
             <div class="dir">← Back</div>
             <div class="ttl">AHAT timeline</div>
           </a>
+          <a class="next" href="https://tgpo2026.github.io/TGPO/" target="_blank" rel="noopener">
+            <div class="dir">Elsewhere →</div>
+            <div class="ttl">Original TGPO page</div>
+          </a>
         </nav>
       </div>
     </section>
@@ -294,5 +308,14 @@
   </footer>
 
   <script src="../assets/js/ahat-main.js"></script>
+  <script>
+(function(){var imgs=document.getElementById('scal-img'),cap=document.getElementById('scal-cap');
+document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tab-btn').forEach(function(x){x.setAttribute('aria-selected','false')});
+b.setAttribute('aria-selected','true');imgs.src='../assets/tgpo/images/'+b.dataset.img;cap.textContent=b.dataset.cap;});});})();
+</script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script defer src="../assets/tgpo/js/tgpo-demo.js"></script>
 </body>
 </html>
