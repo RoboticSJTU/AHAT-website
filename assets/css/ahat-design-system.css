@@ -618,10 +618,6 @@ hr.rule {
 
 /* Context box: where this work sits in AHAT */
 .context-box {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 18px;
-  align-items: start;
   background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -630,16 +626,15 @@ hr.rule {
   color: var(--ink-2);
 }
 
-.context-box .badge {
-  font-family: var(--font-display);
-  font-size: 34px;
-  line-height: 1;
-  color: var(--accent);
-}
-
-.context-box strong {
+.context-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.2em;
   color: var(--ink);
   font-weight: 600;
+}
+
+.context-box p {
+  margin: 0;
 }
 
 .pipeline {

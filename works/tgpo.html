@@ -76,19 +76,11 @@
 
     <!-- Context in AHAT --------------------------------------------------- -->
     <div class="wrap-read">
-      <aside class="context-box" aria-label="Where this work fits in AHAT">
-        <span class="badge">01</span>
-        <div>
-          <strong>Where this fits in AHAT.</strong>
-          TGPO handles the <em>Any Task</em> part of the project: it turns open-ended human instructions
-          into subgoals that can be checked and executed. Later milestones take these subgoals as their input.
-          <div class="pipeline" aria-hidden="true">
-            <span>Instruction + scene</span><i>→</i>
-            <span class="here">Verifiable subgoals · TGPO</span><i>→</i>
-            <span>Dynamic, cross-robot planning</span><i>→</i>
-            <span>Execution</span>
-          </div>
-        </div>
+      <aside class="context-box" aria-labelledby="tgpo-context-title">
+        <h2 id="tgpo-context-title">Where this fits in AHAT.</h2>
+        <p>TGPO is AHAT’s reinforcement learning algorithm for long-horizon tasks. During training, it uses
+          traces from an external expert to guide the model as it generates subgoals. This guidance provides
+          richer reward signals for assigning credit across the sequence of subgoals.</p>
       </aside>
     </div>
     <!-- News -->
@@ -107,6 +99,7 @@
     <!-- Overview -->
     <section class="section">
       <div class="wrap-read">
+        <h2 class="section-title">Overview</h2>
         <figure class="figure">
           <img src="../assets/tgpo/images/TGPO_overview.png" alt="Overview of TGPO" loading="lazy" />
           <figcaption><b>Overview of TGPO.</b>
