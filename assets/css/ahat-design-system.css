@@ -854,6 +854,8 @@ table.results.results-text th:last-child {
 .news-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
 .news-list .lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); padding-top: 3px; }
 .news-list strong { color: var(--ink); }
+.news-list a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 500; }
+.news-list a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
 .tab-btn { padding: 7px 14px; font: 500 13px var(--font-body); color: var(--ink-2); background: var(--card); border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer; }
 .tab-btn:hover { border-color: var(--accent); }
